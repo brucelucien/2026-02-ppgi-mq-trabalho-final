@@ -123,8 +123,8 @@ execucoes <- execucoes %>%
 #
 # Buscando endereços dos arquivos CSV
 lista_csv = util.obter_enderecos_csv()
-lista_csv_experimentos = lista_csv |> filter(tipo_arquivo == TIPO_ARQUIVO_EXPERIMENTO)
-lista_csv_redutor = lista_csv |> filter(tipo_arquivo == TIPO_ARQUIVO_REDUTOR)
+# lista_csv_experimentos = lista_csv |> filter(tipo_arquivo == TIPO_ARQUIVO_EXPERIMENTO)
+# lista_csv_redutor = lista_csv |> filter(tipo_arquivo == TIPO_ARQUIVO_REDUTOR)
 #
 # Buscando dados dos arquivos de execuções
 arquivos = lista_csv |> filter(tipo_arquivo == TIPO_ARQUIVO_EXPERIMENTO)
@@ -136,12 +136,15 @@ for (i in seq_len(nrow(arquivos))) {
     col_names = TRUE,
     show_col_types = FALSE
   )
+  # Carregando dados gerais
   arquivo <- arquivo |> add_column(execucao = arquivos$execucao[i])
   eventos <- bind_cols(tibble(Instance = arquivos$instancia[i]), arquivo)
   dados <- bind_rows(dados, eventos)
+  # Carregando dados somente do evento final
   evento_final <- arquivo |> filter(`Event Name` == NOME_EVENTO_FINAL)
   evento_final <- bind_cols(tibble(Instance = arquivos$instancia[i]), evento_final)
   dados_evento_final <- bind_rows(dados_evento_final, evento_final)
+  
 }
 #
 # Calculando melhor resultado, média e desvio padrão
